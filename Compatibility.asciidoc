@@ -47,7 +47,7 @@ https://doc.rust-lang.org/rustc/platform-support.html
   pkgsrc build of NGINX does not set `--with-compat`.
   Strictly matched configure options are required to build a dynamic module compatible with NGINX from pkgsrc or binary packages.
 
-| OpenBSD     | ❌       |          | See LibreSSL support notes 
+| OpenBSD     | ❗       | 0.1.0    | With alternative SSL libraries. See LibreSSL support notes.
 | Solaris 11  | ✅       | 0.1.0    | Rust version in 11.4.81 CBE is too old.
 | Windows     | ❌       |          | https://github.com/nginx/nginx-acme/issues/8
 |===
