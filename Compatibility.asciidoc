@@ -43,7 +43,7 @@ https://doc.rust-lang.org/rustc/platform-support.html
 | Linux/musl  | ✅       | 0.1.0    |
 | macOS       | ✅       | 0.1.0    |
 | NetBSD      | ❗       | 0.1.0
-| Requires https://github.com/sfackler/rust-openssl/commit/615f1786ebdc3eac5f8ddcce44d267716f232107[sfackler/rust-openssl@615f178]. +
+| Requires https://github.com/rust-openssl/rust-openssl/commit/615f1786ebdc3eac5f8ddcce44d267716f232107[rust-openssl/rust-openssl@615f178]. +
   pkgsrc build of NGINX does not set `--with-compat`.
   Strictly matched configure options are required to build a dynamic module compatible with NGINX from pkgsrc or binary packages.
 
@@ -59,7 +59,7 @@ https://doc.rust-lang.org/rustc/platform-support.html
 | *Library* | *Status* | *Module{fn-version}* | *Notes*
 | AWS-LC    | ✅       | 0.1.0    |
 | BoringSSL | ❗       | 0.1.0
-| Requires https://github.com/sfackler/rust-openssl/commit/79fdfd02fdf56eef7e1f14b1908d9ec490088dfa[sfackler/rust-openssl@79fdfd0]
+| Requires https://github.com/rust-openssl/rust-openssl/commit/79fdfd02fdf56eef7e1f14b1908d9ec490088dfa[rust-openssl/rust-openssl@79fdfd0]
 
 | LibreSSL  | ❌       |          | LibreSSL does not implement the necessary APIs
 | OpenSSL   | ✅       | 0.1.0    | 1.1.1+
@@ -73,10 +73,10 @@ rust-openssl:
 [source,toml]
 ----
 [patch.crates-io.openssl]
-git = "https://github.com/sfackler/rust-openssl.git"
+git = "https://github.com/rust-openssl/rust-openssl.git"
 rev = "615f1786ebdc3eac5f8ddcce44d267716f232107"
 
 [patch.crates-io.openssl-sys]
-git = "https://github.com/sfackler/rust-openssl.git"
+git = "https://github.com/rust-openssl/rust-openssl.git"
 rev = "615f1786ebdc3eac5f8ddcce44d267716f232107"
 ----
