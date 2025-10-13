@@ -44,8 +44,9 @@ https://doc.rust-lang.org/rustc/platform-support.html
 | macOS       | ✅       | 0.1.0    |
 | NetBSD      | ❗       | 0.1.0
 | Requires https://github.com/rust-openssl/rust-openssl/commit/615f1786ebdc3eac5f8ddcce44d267716f232107[rust-openssl/rust-openssl@615f178]. +
-  pkgsrc build of NGINX does not set `--with-compat`.
-  Strictly matched configure options are required to build a dynamic module compatible with NGINX from pkgsrc or binary packages.
+  pkgsrc build of NGINX does not set `+--with-compat+`.
+  Strictly matched configure options are required to build a dynamic module compatible with NGINX from pkgsrc or binary packages. +
+  pkgsrc build of OpenSSL on 64-bit `+evbarm+` believes that it is 32-bit (`+THIRTY_TWO_BIT+` is set). This breaks the build of rust-openssl; use OpenSSL from base system instead.
 
 | OpenBSD     | ❗       | 0.1.0    | With alternative SSL libraries. See LibreSSL support notes.
 | Solaris 11  | ✅       | 0.1.0    | Rust version in 11.4.81 CBE is too old.
