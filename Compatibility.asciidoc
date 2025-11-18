@@ -42,8 +42,9 @@ https://doc.rust-lang.org/rustc/platform-support.html
 | Linux/glibc | ✅       | 0.1.0    |
 | Linux/musl  | ✅       | 0.1.0    |
 | macOS       | ✅       | 0.1.0    |
-| NetBSD      | ❗       | 0.1.0
-| Requires https://github.com/rust-openssl/rust-openssl/commit/615f1786ebdc3eac5f8ddcce44d267716f232107[rust-openssl/rust-openssl@615f178]. +
+| NetBSD      | ✅       | 0.3.0
+| 0.1.0 can be built with rust-openssl update: `+cargo update openssl openssl-sys+`.
+ +
   pkgsrc build of NGINX does not set `+--with-compat+`.
   Strictly matched configure options are required to build a dynamic module compatible with NGINX from pkgsrc or binary packages. +
   pkgsrc build of OpenSSL on 64-bit `+evbarm+` believes that it is 32-bit (`+THIRTY_TWO_BIT+` is set). This breaks the build of rust-openssl; use OpenSSL from base system instead.
@@ -59,25 +60,11 @@ https://doc.rust-lang.org/rustc/platform-support.html
 |===
 | *Library* | *Status* | *Module{fn-version}* | *Notes*
 | AWS-LC    | ✅       | 0.1.0    |
-| BoringSSL | ❗       | 0.1.0
-| Requires https://github.com/rust-openssl/rust-openssl/commit/79fdfd02fdf56eef7e1f14b1908d9ec490088dfa[rust-openssl/rust-openssl@79fdfd0]
+| BoringSSL | ✅       | 0.3.0
+| 0.1.0 can be built with rust-openssl update: `+cargo update openssl openssl-sys+`.
 
-| LibreSSL  | ❌       |          | LibreSSL does not implement the necessary APIs
+| LibreSSL  | ❌       |
+| LibreSSL does not provide APIs necessary to support variables in the `+ssl_certificate+` directive.
+
 | OpenSSL   | ✅       | 0.1.0    | 1.1.1+
 |===
-
-=== Building with an unreleased version of a dependency
-
-Append the following to Cargo.toml to build with an unreleased git snapshot of
-rust-openssl:
-
-[source,toml]
-----
-[patch.crates-io.openssl]
-git = "https://github.com/rust-openssl/rust-openssl.git"
-rev = "615f1786ebdc3eac5f8ddcce44d267716f232107"
-
-[patch.crates-io.openssl-sys]
-git = "https://github.com/rust-openssl/rust-openssl.git"
-rev = "615f1786ebdc3eac5f8ddcce44d267716f232107"
-----
