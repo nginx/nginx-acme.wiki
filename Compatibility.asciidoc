@@ -58,13 +58,14 @@ https://doc.rust-lang.org/rustc/platform-support.html
 
 [cols="4*"]
 |===
-| *Library* | *Status* | *Module{fn-version}* | *Notes*
-| AWS-LC    | ✅       | 0.1.0    |
-| BoringSSL | ✅       | 0.3.0
+| *Library*         | *Status* | *Module{fn-version}* | *Notes*
+| AWS-LC            | ✅       | 0.1.0    |
+| BoringSSL         | ✅       | 0.3.0
 | 0.1.0 can be built with rust-openssl update: `+cargo update openssl openssl-sys+`.
 
-| LibreSSL  | ❌       |
+| LibreSSL          | ❌       |
 | LibreSSL does not provide APIs necessary to support variables in the `+ssl_certificate+` directive.
 
-| OpenSSL   | ✅       | 0.1.0    | 1.1.1+
+| OpenSSL 1.1.1-3.x | ✅       | 0.1.0    | 1.1.1+
+| OpenSSL 4.x       | ✅       | 0.4.0    | via https://github.com/rust-openssl/rust-openssl/releases/tag/openssl-v0.10.78[rust-openssl v0.10.78]
 |===
